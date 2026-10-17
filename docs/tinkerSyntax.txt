@@ -1,0 +1,26 @@
+App\Models\Note::all();
+
+App\Models\Note::latest()->first();
+
+App\Models\Note::find(4);
+
+App\Models\Note::where("user_id",1)->get();
+
+
+App\Models\Note::select('id','title','user_id')->get();
+
+
+App\Models\Note::count();
+
+
+creating and updating Note
+
+App\Models\Note::create([
+    'user_id' => 1,
+    'title' => 'Tinker Test',
+    'content' => 'Testing SyncNote database'
+]);
+
+
+$note = App\Models\Note::find(4);
+$note?->update(['title' => 'Updated Title']);

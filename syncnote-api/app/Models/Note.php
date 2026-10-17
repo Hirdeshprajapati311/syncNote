@@ -11,10 +11,17 @@ class Note extends Model
         'user_id',
         'title',
         'content',
+        'is_favorite'
     ];
 
     public function user():BelongsTo{
         return $this->belongsTo(User::class);
+    }
+
+    protected function casts():array{
+        return [
+            'is_favorite'=>'boolean',
+        ];
     }
 
 }

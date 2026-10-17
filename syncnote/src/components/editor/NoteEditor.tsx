@@ -11,15 +11,22 @@ export default function NoteEditor({
   content = "",
   onChange,
 }: NoteEditorProps) {
+
+  console.log("NOTE EDITOR CONTENT:", content);
   const editor = useEditor({
+
     extensions: [
       StarterKit,
     ],
     content,
     immediatelyRender: false,
+    onCreate: ({ editor }) => {
+      console.log("TIPTAP CREATED WITH:", editor.getHTML());
+    },
 
-    onUpdate: ({ editor }: { editor: Editor }) => {
-      onChange?.(editor.getHTML());
+    onUpdate: ({ editor: updateEditor }: { editor: Editor }) => {
+      onChange?.(updateEditor.getHTML());
+
     }
   });
 

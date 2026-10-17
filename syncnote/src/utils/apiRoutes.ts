@@ -10,6 +10,6 @@ export const ApiRoutes = {
     GET: (id: string) => `/api/v1/notes/${id}`,
     CREATE: "/api/v1/notes",
     UPDATE: (id: string) => `/api/v1/notes/${id}`,
-    DELETE: (id: string) => `/api/notes/${id}`,
+    DELETE: (id: string) => `/api/v1/notes/${id}`,
   },
 };
