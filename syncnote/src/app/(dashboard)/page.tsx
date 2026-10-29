@@ -94,9 +94,6 @@ const page = () => {
     isError: notesError,
   } = useGetAllNotes();
 
-  useEffect(() => {
-    console.log("User notes", notes)
-  })
 
   useEffect(() => {
     let cancelled = false;
@@ -128,7 +125,7 @@ const page = () => {
     return () => {
       cancelled = true;
     };
-  }, [notes]);
+  }, []);
 
   const { handleCreateNote, isCreating } =
     useCreateNoteAndNavigate();
@@ -219,6 +216,26 @@ const page = () => {
               iconColor: "text-green-500",
               icon: "success",
             };
+
+
+  useEffect(() => {
+    console.log("Sync card state:", {
+      title: syncSummary.title,
+      checkingLocalNotes,
+      pendingLocalCount,
+      noteStatuses,
+      hasLocalChanges,
+      isSyncing,
+      hasSyncError,
+      hasLocalError,
+    });
+  }, [
+    syncSummary.title,
+    checkingLocalNotes,
+    pendingLocalCount,
+    statusByNoteId,
+    notes,
+  ]);
 
 
   return (

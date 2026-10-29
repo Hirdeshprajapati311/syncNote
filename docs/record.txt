@@ -1,0 +1,29 @@
+1. Redis caching for note retrieval
+Implemented
+Resume draft
+Implemented Redis - based caching for user - specific note retrieval in Laravel, reducing repeated database queries while retaining PostgreSQL as the persistent data store.
+Measure next: API response time before vs.after caching, plus database query count.
+
+
+
+2. Local - first note persistence
+Implemented
+Resume draft
+Implemented local note persistence using IndexedDB and Dexie, allowing edits to remain locally available while server synchronization is pending.
+Measure next: local save latency and offline editing / recovery success rate.
+
+
+
+3. Background synchronization
+Implemented
+Resume draft
+Integrated client - side synchronization status tracking and retry handling for local note changes that have not yet synchronized with the Laravel API.
+Measure next: successful synchronization rate after reconnecting from offline mode.
+
+
+
+4. Dashboard performance and state stability
+UI refinement
+Resume draft
+Optimized dashboard sync - status checks to eliminate repeated IndexedDB checks triggered by server note updates, stabilizing the sync - status UI during initial data loading.
+Measure next: number of unnecessary checks or state transitions before vs.after the fix.

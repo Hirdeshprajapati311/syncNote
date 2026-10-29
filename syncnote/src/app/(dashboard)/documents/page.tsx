@@ -71,7 +71,9 @@ export default function DocumentsPage() {
     });
   };
 
-  const { data: notes, isLoading, error } = useGetAllNotes();
+  const { data: notes = [], isLoading, error } = useGetAllNotes();
+
+
 
   const {
     handleCreateNote,
@@ -91,11 +93,12 @@ export default function DocumentsPage() {
 
 
 
+
   const recentNotes = notes?.filter((note) => isRecent(note.updated_at))
 
 
   return (
-    <div className="mt-4 lg:mt-10 flex flex-col w-full gap-10 py-2 px-6 h-screen overflow-y-auto">
+    <div className="mt-4 lg:mt-10 flex flex-col w-full gap-10 py-2 px-6  overflow-y-auto">
 
       {/* Personal Workspace */}
       <div className="flex flex-col gap-4 lg:flex-row justify-between">

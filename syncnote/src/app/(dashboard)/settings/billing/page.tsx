@@ -31,7 +31,7 @@ const billingHistory = [
 
 const page = () => {
   return (
-    <div className='mt-4 lg:mt-6  flex flex-col  w-full gap-6 py-2 px-4 sm:px-6  overflow-y-auto h-screen'>
+    <div className='mt-4 lg:mt-6  flex flex-col  w-full gap-6 py-2 px-4 sm:px-6  overflow-y-auto '>
 
       <div className='grid grid-cols-1 gap-3 md:grid-cols-7 '>
         <div className='flex flex-col col-span-1 md:col-span-5'>

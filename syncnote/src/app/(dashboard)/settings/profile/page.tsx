@@ -13,7 +13,7 @@ const page = () => {
 
   const isEdit = false
   return (
-    <div className='mt-4 lg:mt-10  flex flex-col  w-full gap-10 py-2 px-4 sm:px-6 md:px-28 lg:px-36 overflow-y-auto h-screen'>
+    <div className='mt-4 lg:mt-10  flex flex-col  w-full gap-10 py-2 px-4 sm:px-6 md:px-28 lg:px-36 overflow-y-auto'>
 
       <div className='flex flex-col '>
         <span className='text-2xl font-bold font-inter'>Profile Settings</span>

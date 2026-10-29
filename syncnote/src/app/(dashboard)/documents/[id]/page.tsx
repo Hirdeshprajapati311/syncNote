@@ -32,6 +32,10 @@ export default function Page({
 
   const [editorContent, setEditorContent] = useState("");
 
+  const [mobilePanel, setMobilePanel] = useState<
+    "comments" | "history" | "ai" | null
+  >(null);
+
   const project = notes?.find((note) => note.id === Number(id));
   const noteId = project?.id;
 
@@ -82,10 +86,7 @@ export default function Page({
         });
 
 
-        console.log("Server update succeeded:", {
-          id: currentId,
-          uploadedUpdatedAt: localNote.updatedAt,
-        });
+
 
         // Mark it synced only if the local version has not changed
         // while the server request was in progress.
@@ -111,10 +112,7 @@ export default function Page({
           }
         );
 
-        console.log("Was local version marked synced?", {
-          id: currentId,
-          markedSynced,
-        });
+
 
         if (markedSynced) {
           updateStatus("synced");
@@ -332,9 +330,11 @@ export default function Page({
     }, 500);
   }
 
+
   return (
-    <div className="flex h-full flex-row">
-      <div className="flex h-[89vh] flex-1 flex-col p-6">
+    <div className="relative flex h-[calc(100dvh-var(--header-height,6rem))] min-h-0 flex-col md:h-full md:flex-row">
+      {/* Editor */}
+      <div className="flex min-h-0 min-w-0 flex-1 flex-col px-3 py-3 sm:px-6 sm:py-6 md:h-[89vh]">
         {editorContent && (
           <NoteEditor
             content={editorContent}
@@ -343,10 +343,11 @@ export default function Page({
         )}
       </div>
 
-      <aside className="flex w-72 flex-col border-l-2 border bg-white">
+      {/* Desktop sidebar */}
+      <aside className="hidden w-72 shrink-0 flex-col border-l bg-white md:flex">
         {/* Version History */}
-        <div className="m-6 flex flex-row justify-between rounded-lg border bg-primary/10 p-2">
-          <div className="flex flex-row items-center gap-1 text-gray-700">
+        <div className="m-6 flex flex-row items-center justify-between rounded-lg border bg-primary/10 p-2">
+          <div className="flex items-center gap-1 text-gray-700">
             <RxCounterClockwiseClock />
             <span className="text-sm">Version History</span>
           </div>
@@ -358,9 +359,9 @@ export default function Page({
 
         {/* Comments */}
         <div className="flex flex-col gap-2 border-t border-gray-300 p-6">
-          <div className="flex flex-row items-center justify-between">
+          <div className="flex items-center justify-between">
             <span className="font-bold text-gray-800">Comments</span>
-            <p className="rounded bg-blue-100 px-2 p-1 text-xs">
+            <p className="rounded bg-blue-100 px-2 py-1 text-xs">
               3 New
             </p>
           </div>
@@ -368,26 +369,145 @@ export default function Page({
 
         {/* Sync AI */}
         <div className="mt-auto flex flex-col gap-2 border-t border-gray-300 p-4">
-          <div className="flex flex-row gap-1">
-            <button className="rounded bg-primary p-1 text-white">
-              <RiSparklingLine />
-            </button>
-
+          <div className="flex items-center gap-1">
+            <RiSparklingLine className="text-primary" />
             <span className="font-bold text-primary">Sync AI</span>
           </div>
 
-          <div className="relative flex w-full border border-gray-100">
+          <div className="relative w-full">
             <textarea
               placeholder="Ask AI to summarize or rewrite..."
-              className="h-20 w-full resize-none rounded-lg bg-primary/20 p-2 text-xs"
+              className="h-20 w-full resize-none rounded-lg border border-gray-100 bg-primary/20 p-2 pr-9 text-xs"
             />
 
-            <button className="absolute bottom-1 right-1 rounded bg-primary p-1 text-white">
+            <button
+              type="button"
+              aria-label="Send to Sync AI"
+              className="absolute bottom-2 right-2 rounded bg-primary p-1 text-white"
+            >
               <FaArrowUp size={16} />
             </button>
           </div>
         </div>
       </aside>
+
+      {/* Mobile bottom toolbar */}
+      <nav
+        aria-label="Document tools"
+        className="grid grid-cols-3 border-t bg-white pb-[env(safe-area-inset-bottom)] md:hidden"
+      >
+        <button
+          type="button"
+          onClick={() =>
+            setMobilePanel((current) =>
+              current === "history" ? null : "history"
+            )
+          }
+          aria-expanded={mobilePanel === "history"}
+          className="flex min-h-14 flex-col items-center justify-center gap-1 text-xs text-gray-700"
+        >
+          <RxCounterClockwiseClock size={19} />
+          History
+        </button>
+
+        <button
+          type="button"
+          onClick={() =>
+            setMobilePanel((current) =>
+              current === "comments" ? null : "comments"
+            )
+          }
+          aria-expanded={mobilePanel === "comments"}
+          className="flex min-h-14 flex-col items-center justify-center gap-1 text-xs text-gray-700"
+        >
+          <span className="relative">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              className="size-5"
+              aria-hidden="true"
+            >
+              <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z" />
+            </svg>
+          </span>
+          Comments
+        </button>
+
+        <button
+          type="button"
+          onClick={() =>
+            setMobilePanel((current) =>
+              current === "ai" ? null : "ai"
+            )
+          }
+          aria-expanded={mobilePanel === "ai"}
+          className="flex min-h-14 flex-col items-center justify-center gap-1 text-xs text-primary"
+        >
+          <RiSparklingLine size={20} />
+          Sync AI
+        </button>
+      </nav>
+
+      {/* Mobile slide-up panel */}
+      {mobilePanel && (
+        <div className="absolute inset-x-0 bottom-14 z-30 max-h-[65%] overflow-y-auto rounded-t-2xl border bg-white p-4 shadow-xl md:hidden">
+          <div className="mb-4 flex items-center justify-between">
+            <h2 className="font-semibold text-gray-900">
+              {mobilePanel === "history"
+                ? "Version History"
+                : mobilePanel === "comments"
+                  ? "Comments"
+                  : "Sync AI"}
+            </h2>
+
+            <button
+              type="button"
+              onClick={() => setMobilePanel(null)}
+              aria-label="Close panel"
+              className="rounded-md px-3 py-2 text-sm text-gray-600 hover:bg-gray-100"
+            >
+              Close
+            </button>
+          </div>
+
+          {mobilePanel === "history" && (
+            <div className="rounded-lg border bg-primary/10 p-3 text-sm">
+              <div className="flex items-center justify-between">
+                <span>Version History</span>
+                <span className="rounded bg-blue-100 px-2 py-1 text-xs">
+                  v1.0
+                </span>
+              </div>
+            </div>
+          )}
+
+          {mobilePanel === "comments" && (
+            <div className="text-sm text-gray-600">
+              Comments will appear here.
+            </div>
+          )}
+
+          {mobilePanel === "ai" && (
+            <div className="relative">
+              <textarea
+                placeholder="Ask AI to summarize or rewrite..."
+                className="h-28 w-full resize-none rounded-lg border bg-primary/10 p-3 pr-12 text-sm"
+              />
+
+              <button
+                type="button"
+                aria-label="Send to Sync AI"
+                className="absolute bottom-2 right-2 rounded bg-primary p-2 text-white"
+              >
+                <FaArrowUp size={16} />
+              </button>
+            </div>
+          )}
+        </div>
+      )}
     </div>
   );
+
 }

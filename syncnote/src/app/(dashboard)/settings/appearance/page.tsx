@@ -38,7 +38,7 @@ const page = () => {
   const [selectedColor, setSelectedColor] = useState(colors[0]);
 
   return (
-    <div className='mt-4 lg:mt-6  flex flex-col  w-full gap-6 py-2 px-4 sm:px-6 md:px-28  overflow-y-auto h-screen'>
+    <div className='mt-4 lg:mt-6  flex flex-col  w-full gap-6 py-2 px-4 sm:px-6 md:px-28  overflow-y-auto '>
 
       <div className='flex flex-col '>
         <span className='text-2xl font-bold font-inter'>Appearance Settings</span>
@@ -180,7 +180,7 @@ const page = () => {
           className="w-full h-auto rounded-4xl object-contain"
         />
 
-        <div className="absolute inset-0 bg-gradient-to-t from-blue-900/80 via-blue-800/20 rounded-b-4xl to-transparent" />
+        <div className="absolute inset-0 bg-linear-to-t from-blue-900/80 via-blue-800/20 rounded-b-4xl to-transparent" />
 
         <div className='flex flex-col gap-1 absolute bottom-8 left-8'>
           <span className='text-white/70'>Your Creative Flow</span>

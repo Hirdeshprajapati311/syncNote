@@ -12,7 +12,6 @@ export default function NoteEditor({
   onChange,
 }: NoteEditorProps) {
 
-  console.log("NOTE EDITOR CONTENT:", content);
   const editor = useEditor({
 
     extensions: [

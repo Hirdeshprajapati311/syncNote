@@ -74,15 +74,18 @@ export const useDeleteNote = () => {
 
       const previousNotes = queryClient.getQueryData<Note[]>(["allNotes"]);
 
-      queryClient.setQueryData<Note[]>(["allNotes"], (oldNotes) =>
-        oldNotes?.filter((note) => note.id !== id),
-      );
+      queryClient.setQueryData<Note[]>(["allNotes"], (oldNotes) => {
+
+        return oldNotes?.filter((note) => note.id !== id);
+      });
 
       return { previousNotes };
     },
 
     onError: (error, id, context) => {
       queryClient.setQueryData(["allNotes"], context?.previousNotes);
+
+
       toast.error(error.message);
     },
 

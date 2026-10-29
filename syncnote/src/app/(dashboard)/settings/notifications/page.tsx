@@ -85,7 +85,7 @@ const page = () => {
   }
 
   return (
-    <div className='mt-4 lg:mt-10  flex flex-col w-full gap-5 py-2 px-6 overflow-y-auto h-screen'>
+    <div className='mt-4 lg:mt-10  flex flex-col w-full gap-5 py-2 px-6 overflow-y-auto'>
 
       {/* Notification Heading */}
       <div className="flex flex-col gap-2">
