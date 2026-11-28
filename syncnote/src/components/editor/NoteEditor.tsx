@@ -5,11 +5,13 @@ import StarterKit from "@tiptap/starter-kit";
 interface NoteEditorProps {
   content?: string;
   onChange?: (content: string) => void;
+  readOnly?: boolean;
 }
 
 export default function NoteEditor({
   content = "",
   onChange,
+  readOnly = false,
 }: NoteEditorProps) {
 
   const editor = useEditor({
@@ -18,6 +20,7 @@ export default function NoteEditor({
       StarterKit,
     ],
     content,
+    editable: !readOnly,
     immediatelyRender: false,
     onCreate: ({ editor }) => {
       console.log("TIPTAP CREATED WITH:", editor.getHTML());

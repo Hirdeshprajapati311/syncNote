@@ -27,6 +27,7 @@ import {
   setNoteSaveStatus,
   type SaveStatus,
 } from "@/store/slices/editorSlice";
+import ShareDialog from "@/components/ui/ShareDialog";
 
 const statusConfig: Record<
   SaveStatus,
@@ -95,6 +96,7 @@ const DocumentsHeader = () => {
   const params = useParams();
   const router = useRouter();
   const dispatch = useDispatch();
+  const [isShareDialogOpen, setIsShareDialogOpen] = useState(false);
 
   const isEditor = pathname.startsWith("/documents/");
 
@@ -241,6 +243,7 @@ const DocumentsHeader = () => {
       setTitleSaving(false);
     }
   }
+
 
   return (
     <div className="sticky top-0 z-10 flex flex-row justify-between space-x-4 bg-white py-5 pl-12 pr-2 sm:px-2 md:px-6 md:py-6 lg:px-8">
@@ -403,12 +406,15 @@ const DocumentsHeader = () => {
           </div>
         )}
 
-        <button
-          className="cursor-pointer rounded p-2 hover:bg-primary/10"
-          aria-label="Collaboration"
-        >
-          <MdOutlinePeopleOutline size={24} />
-        </button>
+        {isEditor && (
+          <button
+            onClick={() => setIsShareDialogOpen(true)}
+            className="cursor-pointer rounded p-2 hover:bg-primary/10"
+            aria-label="Collaboration"
+          >
+            <MdOutlinePeopleOutline size={24} />
+          </button>
+        )}
       </div>
 
       {titleError && isEditingTitle && (
@@ -418,6 +424,14 @@ const DocumentsHeader = () => {
         >
           {titleError}
         </div>
+      )}
+      {isEditor && noteId !== undefined && Number.isFinite(noteId) && (
+        <ShareDialog
+          noteId={String(noteId)}
+          isOpen={isShareDialogOpen}
+          onClose={() => setIsShareDialogOpen(false)}
+
+        />
       )}
     </div>
   );

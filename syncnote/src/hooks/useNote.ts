@@ -1,11 +1,16 @@
-import { db } from "@/db/db";
 import {
+  askNoteApi,
   createNoteApi,
   deleteNoteApi,
   getAllNotesApi,
+  getSharedNoteApi,
+  getShareLinksApi,
+  revokeShareApi,
+  shareNoteApi,
+  summarizeNoteApi,
   updateNoteApi,
 } from "@/services/note.api";
-import { Note } from "@/utils/types";
+import { ConversationMessage, Note, NoteAskResponse } from "@/utils/types";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -31,6 +36,8 @@ export const useCreateNote = () => {
 };
 
 export const useUpdateNote = () => {
+  const queryClient = useQueryClient();
+
   return useMutation({
     mutationFn: ({
       id,
@@ -40,6 +47,22 @@ export const useUpdateNote = () => {
       title: string;
       content: string;
     }) => updateNoteApi(id, data),
+
+    onSuccess: (_response, variables) => {
+      queryClient.setQueryData(["allNotes"], (oldNotes: Note[] | undefined) => {
+        if (!oldNotes) return oldNotes;
+
+        return oldNotes.map((note) =>
+          note.id === variables.id
+            ? {
+                ...note,
+                title: variables.title,
+                content: variables.content,
+              }
+            : note,
+        );
+      });
+    },
   });
 };
 
@@ -75,7 +98,6 @@ export const useDeleteNote = () => {
       const previousNotes = queryClient.getQueryData<Note[]>(["allNotes"]);
 
       queryClient.setQueryData<Note[]>(["allNotes"], (oldNotes) => {
-
         return oldNotes?.filter((note) => note.id !== id);
       });
 
@@ -84,7 +106,6 @@ export const useDeleteNote = () => {
 
     onError: (error, id, context) => {
       queryClient.setQueryData(["allNotes"], context?.previousNotes);
-
 
       toast.error(error.message);
     },
@@ -136,4 +157,71 @@ export const useCreateNoteAndNavigate = () => {
     isCreating: createNote.isPending,
     error,
   };
+};
+
+export const useSummarizeNote = () => {
+  return useMutation({
+    mutationFn: summarizeNoteApi,
+    onError: (error) => {
+      toast.error("Failed to generate summary. Please try again.");
+      console.error("Summary generation failed:", error);
+    },
+  });
+};
+
+export const useAskNote = () => {
+  return useMutation<
+    NoteAskResponse,
+    Error,
+    { id: number; question: string; history: ConversationMessage[] }
+  >({
+    mutationFn: ({ id, question, history }) =>
+      askNoteApi(id, question, history),
+    onError: (error) => {
+      toast.error("Failed to generate summary. Please try again.");
+      console.error("Summary generation failed:", error);
+    },
+  });
+};
+
+export const useShareNote = () => {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (noteId: string) => shareNoteApi(noteId),
+    onSuccess: (_, noteId) => {
+      queryClient.invalidateQueries({
+        queryKey: ["shareLinks", noteId],
+      });
+    },
+  });
+};
+
+export const useGetShareLinks = (noteId: string, enabled: boolean) => {
+  return useQuery({
+    queryKey: ["shareLinks", noteId],
+    queryFn: () => getShareLinksApi(noteId),
+    enabled,
+  });
+};
+
+export const useRevokeShareLink = () => {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ noteId, shareId }: { noteId: string; shareId: string }) =>
+      revokeShareApi(noteId, shareId),
+    onSuccess: (_, variables) => {
+      queryClient.invalidateQueries({
+        queryKey: ["shareLinks", variables.noteId],
+      });
+    },
+  });
+};
+
+export const useGetSharedNote = (token: string) => {
+  return useQuery({
+    queryKey: ["sharedNote", token],
+    queryFn: () => getSharedNoteApi(token),
+    enabled: !!token,
+    retry: false,
+  });
 };

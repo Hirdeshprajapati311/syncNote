@@ -22,8 +22,9 @@ class NoteController extends Controller
         ]);
     }
 
-    public function show(string $id){
-        return $id->note;
+    public function show(Request $request, string $id){
+        $note = $request->user()->notes()->findOrFail($id);
+        return response()->json(['note'=>$note]);
     }
 
     public function update(Request $request, string $id){

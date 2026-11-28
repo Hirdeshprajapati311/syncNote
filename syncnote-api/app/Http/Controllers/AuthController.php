@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Auth;
 
 class AuthController extends Controller
 {
@@ -22,6 +23,10 @@ class AuthController extends Controller
             'email'=>$validate['email'],
             'password'=>Hash::make($validate['password']),
         ]);
+
+
+        Auth::login($user);
+        $request->session()->regenerate();
 
         return response()->json([
             'message'=>'User registered successfully',
@@ -41,15 +46,15 @@ class AuthController extends Controller
             ],401);
         }
 
-        $user = auth()->user();
-        $token = $user->createToken('syncnote-token')->plainTextToken;
+        auth()->attempt($credentials);
+
+       
 
 
       
         return response()->json([
             'message'=>'Login Successfull',
-            'user'=> $user,
-            'token'=>$token,
+            'user' => auth()->user(),
         ]);
     }
 
@@ -61,4 +66,30 @@ class AuthController extends Controller
             'message'=>'Logout successful'
         ]);
     }
+
+
+    // TESTING ENDPOINT
+    public function tokenLogin(Request $request)
+{
+    $credentials = $request->validate([
+        'email' => ['required', 'email'],
+        'password' => ['required', 'string'],
+    ]);
+
+    if (!auth()->attempt($credentials)) {
+        return response()->json([
+            'message' => 'Invalid Credentials',
+        ], 401);
+    }
+
+    $user = auth()->user();
+
+    $token = $user->createToken('syncnote-token')->plainTextToken;
+
+    return response()->json([
+        'message' => 'Login Successful',
+        'token' => $token,
+        'user' => $user,
+    ]);
+}
 }

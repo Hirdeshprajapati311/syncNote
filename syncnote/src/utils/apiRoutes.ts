@@ -11,5 +11,18 @@ export const ApiRoutes = {
     CREATE: "/api/v1/notes",
     UPDATE: (id: string) => `/api/v1/notes/${id}`,
     DELETE: (id: string) => `/api/v1/notes/${id}`,
+
+    // AI
+    SUMMARIZE: (id: string) => `/api/v1/notes/${id}/summarize`,
+    ASK: (id: string) => `/api/v1/notes/${id}/ask`,
+
+    // Shared
+
+    SHARE: (id: string) => `/api/v1/notes/${id}/shares`,
+    GET_LINK: (id: string) => `/api/v1/notes/${id}/shares`,
+    REVOKE_LINK: (noteId: string, shareId: string) =>
+      `/api/v1/notes/${noteId}/shares/${shareId}`,
   },
+
+  SHARED: (token: string) => `/api/v1/shared/${token}`,
 };
