@@ -2,7 +2,7 @@
 # ==========================================
 # Base PHP image
 # ==========================================
-FROM php:8.3-fpm-bookworm AS php-base
+FROM php:8.5-fpm-bookworm AS php-base
 
 # Install system dependencies and PHP extensions
 RUN apt-get update && apt-get install -y \
