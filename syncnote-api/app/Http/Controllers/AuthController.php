@@ -34,30 +34,24 @@ class AuthController extends Controller
         ],201);
     }
 
-    public function login(Request $request){
-        $credentials=$request->validate([
-            'email'=>['required','email'],
-            'password'=>['required','string'],
-        ]);
+    public function login(Request $request)
+{
+    $credentials = $request->validate([
+        'email' => ['required', 'email'],
+        'password' => ['required', 'string'],
+    ]);
 
-        if(!auth()->attempt($credentials)){
-            return response()->json([
-                'message'=>'Invalid Credentials',
-            ],401);
-        }
-
-        auth()->attempt($credentials);
-
-       
-
-
-      
+    if (!auth()->attempt($credentials)) {
         return response()->json([
-            'message'=>'Login Successfull',
-            'user' => auth()->user(),
-        ]);
+            'message' => 'Invalid Credentials',
+        ], 401);
     }
 
+    return response()->json([
+        'message' => 'Login Successful',
+        'user' => auth()->user(),
+    ]);
+}
     public function logout(Request $request){
         $request->session()->invalidate();
         $request->session()->regenerateToken();
