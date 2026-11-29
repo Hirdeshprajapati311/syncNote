@@ -51,10 +51,9 @@ Route::prefix('v1')->group(function(){
 
 Route::get('/debug-session', function () {
     return response()->json([
-        'same_site' => config('session.same_site'),
-        'secure' => config('session.secure'),
-        'domain' => config('session.domain'),
-        'stateful' => config('sanctum.stateful'),
+        'environment_value' => env('SESSION_SAME_SITE'),
+        'config_value' => config('session.same_site'),
+        'config_is_cached' => app()->configurationIsCached(),
     ]);
 });
 
