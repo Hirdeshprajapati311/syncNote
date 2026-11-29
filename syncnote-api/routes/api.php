@@ -48,6 +48,16 @@ Route::prefix('v1')->group(function(){
 
 });
 
+
+Route::get('/debug-session', function () {
+    return response()->json([
+        'same_site' => config('session.same_site'),
+        'secure' => config('session.secure'),
+        'domain' => config('session.domain'),
+        'stateful' => config('sanctum.stateful'),
+    ]);
+});
+
 Route::get('/user', function (Request $request) {
     return $request->user();
 })->middleware('auth:sanctum');
