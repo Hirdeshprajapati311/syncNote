@@ -50,15 +50,18 @@ Route::prefix('v1')->group(function(){
 
 
 Route::get('/debug-session', function () {
-    $sessionConfig = require config_path('session.php');
     $cachedConfig = require app()->getCachedConfigPath();
 
     return response()->json([
-        'environment_value' => env('SESSION_SAME_SITE'),
         'config_value' => config('session.same_site'),
-        'fresh_file_value' => $sessionConfig['same_site'],
+
+        'repository_value' => app('config')->get('session.same_site'),
+
         'cached_file_value' => $cachedConfig['session']['same_site'] ?? null,
-        'config_cached' => app()->configurationIsCached(),
+
+        'session_config_loaded' => app('config')->has('session'),
+
+        'all_session_config' => app('config')->get('session'),
     ]);
 });
 Route::get('/user', function (Request $request) {
