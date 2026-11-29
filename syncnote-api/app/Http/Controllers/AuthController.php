@@ -58,36 +58,12 @@ class AuthController extends Controller
 
     public function logout(Request $request)
     {
-        $request->user()->currentAccessToken()->delete();
+        $request->user()->currentAccessToken()?->delete();
 
         return response()->json([
             'message' => 'Logout successful',
         ]);
     }
 
-     // TESTING ENDPOINT
-    public function tokenLogin(Request $request)
-{
-    $credentials = $request->validate([
-        'email' => ['required', 'email'],
-        'password' => ['required', 'string'],
-    ]);
-
-    if (!auth()->attempt($credentials)) {
-        return response()->json([
-            'message' => 'Invalid Credentials',
-        ], 401);
-    }
-
-    $user = auth()->user();
-
-    $token = $user->createToken('syncnote-token')->plainTextToken;
-
-    return response()->json([
-        'message' => 'Login Successful',
-        'token' => $token,
-        'user' => $user,
-    ]);
-}
 }
 
