@@ -62,6 +62,14 @@ Route::get('/debug-session', function () {
         'session_config_loaded' => app('config')->has('session'),
 
         'all_session_config' => app('config')->get('session'),
+
+        'opcache_enabled' => function_exists('opcache_get_status')
+    ? (opcache_get_status(false)['opcache_enabled'] ?? false)
+    : false,
+
+'opcache_validate_timestamps' => ini_get('opcache.validate_timestamps'),
+
+'opcache_revalidate_freq' => ini_get('opcache.revalidate_freq'),
     ]);
 });
 Route::get('/user', function (Request $request) {
