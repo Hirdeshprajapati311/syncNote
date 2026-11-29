@@ -3,6 +3,9 @@
 
 set -e
 
+echo "Clearing old Laravel configuration..."
+php artisan config:clear
+
 echo "Caching Laravel configuration..."
 php artisan config:cache
 
