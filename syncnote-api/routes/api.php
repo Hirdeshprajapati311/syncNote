@@ -70,6 +70,9 @@ Route::get('/debug-session', function () {
 'opcache_validate_timestamps' => ini_get('opcache.validate_timestamps'),
 
 'opcache_revalidate_freq' => ini_get('opcache.revalidate_freq'),
+'config_repository_object' => spl_object_id(app('config')),
+'request_id' => uniqid('debug_', true),
+
     ]);
 });
 Route::get('/user', function (Request $request) {
