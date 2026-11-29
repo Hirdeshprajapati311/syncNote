@@ -53,7 +53,8 @@ Route::get('/debug-session', function () {
     return response()->json([
         'environment_value' => env('SESSION_SAME_SITE'),
         'config_value' => config('session.same_site'),
-        'config_is_cached' => app()->configurationIsCached(),
+        'config_file_value' => require config_path('session.php')['same_site'],
+        'config_cached' => app()->configurationIsCached(),
     ]);
 });
 
