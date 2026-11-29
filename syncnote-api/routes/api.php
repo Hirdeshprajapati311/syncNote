@@ -57,6 +57,7 @@ Route::get('/debug-session', function () {
         'config_value' => config('session.same_site'),
         'fresh_file_value' => $sessionConfig['same_site'],
         'config_cached' => app()->configurationIsCached(),
+        'cached_config_path' => app()->getCachedConfigPath(),
     ]);
 });
 
